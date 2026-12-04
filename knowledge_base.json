@@ -1,0 +1,1066 @@
+{
+  "_about": "PlantPAL knowledge base. Edit this file to change what the expert system knows. No Python changes needed.",
+  "symptoms": {
+    "yellow": "Yellow leaves",
+    "wilt": "Wilting or drooping",
+    "spots": "Brown spots",
+    "tips": "Brown leaf tips",
+    "slow": "Poor growth",
+    "drop": "Leaves dropping",
+    "white": "White powder on leaves",
+    "bugs": "Tiny insects or sticky leaves",
+    "leggy": "Long, stretched stems",
+    "pale": "Pale or faded leaves",
+    "curl": "Curling leaves",
+    "mushy": "Mushy stem or black roots",
+    "holes": "Holes or chewed leaves",
+    "flowerdrop": "Flowers falling off, no fruit",
+    "fruitspot": "Dark or sunken spot on fruit",
+    "purple": "Purple or darkened leaves",
+    "bleached": "Bleached, papery or dead patches",
+    "middaywilt": "Droops in the hot afternoon, recovers by evening",
+    "smell": "Foul or sour smell",
+    "slime": "Slimy or brown sprouts",
+    "dry": "Dry or shriveled sprouts"
+  },
+  "vegetables": {
+    "tomato": {
+      "name": "Tomato",
+      "altName": "Kamatis",
+      "type": "Fruiting",
+      "method": "Edible landscaping or container",
+      "temp": "22–28°C",
+      "harvest": "60–90 days from transplant"
+    },
+    "chili": {
+      "name": "Chili",
+      "altName": "Sili",
+      "type": "Fruiting",
+      "method": "Edible landscaping or container",
+      "temp": "26–32°C",
+      "harvest": "75–100 days"
+    },
+    "eggplant": {
+      "name": "Eggplant",
+      "altName": "Talong",
+      "type": "Vine",
+      "method": "Edible landscaping or container",
+      "temp": "25–30°C",
+      "harvest": "70–90 days from transplant"
+    },
+    "okra": {
+      "name": "Okra",
+      "altName": "Lady’s finger",
+      "type": "Fruiting",
+      "method": "Edible landscaping or container",
+      "temp": "25–32°C",
+      "harvest": "55–65 days"
+    },
+    "ampalaya": {
+      "name": "Bitter gourd",
+      "altName": "Ampalaya",
+      "type": "Vine",
+      "method": "Edible landscaping or container",
+      "temp": "25–32°C",
+      "harvest": "60–80 days from sowing"
+    },
+    "sitaw": {
+      "name": "String beans",
+      "altName": "Sitaw"
+    },
+    "pechay": {
+      "name": "Pechay",
+      "altName": "Pak choi",
+      "type": "Leafy",
+      "method": "Edible landscaping or container",
+      "temp": "20–30°C",
+      "harvest": "30–45 days"
+    },
+    "kangkong": {
+      "name": "Kangkong",
+      "altName": "Water spinach",
+      "type": "Leafy",
+      "method": "Edible landscaping or container",
+      "temp": "25–32°C",
+      "harvest": "30–45 days from cuttings, 50–60 days from seed"
+    },
+    "squash": {
+      "name": "Squash",
+      "altName": "Kalabasa"
+    },
+    "malunggay": {
+      "name": "Moringa",
+      "altName": "Malunggay",
+      "type": "Leafy",
+      "method": "Edible landscaping or container",
+      "temp": "25–32°C",
+      "harvest": "Leaves 6–8 months, pods 8–12 months from cutting"
+    },
+    "sibuyas": {
+      "name": "Spring onion",
+      "altName": "Sibuyas",
+      "type": "Leafy / stem",
+      "method": "Edible landscaping or container",
+      "temp": "15–25°C",
+      "harvest": "4–6 months"
+    },
+    "mungbean": {
+      "name": "Mung beans",
+      "altName": "Monggo",
+      "kind": "sprout",
+      "type": "Sprout",
+      "method": "Jar or tray sprouting",
+      "temp": "25–32°C",
+      "harvest": "2–3 days for sprouts, 60–75 days from dry seeds"
+    }
+  },
+  "rules": [
+    {
+      "name": "Overwatering",
+      "excludeFor": [
+        "kangkong"
+      ],
+      "common": [
+        "pechay",
+        "sibuyas",
+        "malunggay",
+        "chili",
+        "tomato"
+      ],
+      "symptoms": [
+        "yellow",
+        "wilt",
+        "drop"
+      ],
+      "factors": {
+        "water": "high",
+        "soil": "soggy"
+      },
+      "tips": [
+        "Let the top 2–3 cm of soil dry before watering again.",
+        "Make sure the pot has drainage holes.",
+        "Empty any water left in the saucer."
+      ]
+    },
+    {
+      "name": "Underwatering",
+      "common": [
+        "pechay",
+        "kangkong"
+      ],
+      "symptoms": [
+        "wilt",
+        "tips",
+        "curl"
+      ],
+      "factors": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "tips": [
+        "Water deeply until it drains out the bottom.",
+        "Set a simple watering schedule.",
+        "Add mulch to keep moisture in."
+      ]
+    },
+    {
+      "name": "Root rot",
+      "excludeFor": [
+        "kangkong"
+      ],
+      "required": "mushy",
+      "symptoms": [
+        "mushy",
+        "wilt",
+        "yellow"
+      ],
+      "factors": {
+        "soil": "soggy"
+      },
+      "tips": [
+        "Take the plant out and cut off black or mushy roots.",
+        "Repot in fresh, well-draining soil.",
+        "Water less until new growth appears."
+      ]
+    },
+    {
+      "name": "Not enough sunlight",
+      "common": [
+        "tomato",
+        "chili",
+        "eggplant",
+        "sibuyas"
+      ],
+      "symptoms": [
+        "leggy",
+        "pale",
+        "slow"
+      ],
+      "factors": {
+        "sun": "low"
+      },
+      "tips": [
+        "Move it to a spot with at least 6 hours of direct sun a day. Tomato, chili, eggplant and spring onion especially need it.",
+        "Rotate the pot weekly for even growth.",
+        "Trim stretched stems to encourage fuller growth."
+      ]
+    },
+    {
+      "name": "Sunburn (too much sun)",
+      "symptoms": [
+        "spots",
+        "curl",
+        "tips"
+      ],
+      "factors": {
+        "sun": "high"
+      },
+      "tips": [
+        "Move it to bright, indirect light or give midday shade.",
+        "Water in the early morning.",
+        "Trim badly scorched leaves."
+      ]
+    },
+    {
+      "name": "Nutrient deficiency",
+      "common": [
+        "pechay",
+        "kangkong",
+        "sibuyas",
+        "malunggay"
+      ],
+      "natural": true,
+      "symptoms": [
+        "yellow",
+        "slow",
+        "pale"
+      ],
+      "factors": {},
+      "tips": [
+        "Feed with a natural fertilizer first: diluted fish amino acid, compost or vermicast. They are cheap and easy to find.",
+        "Leafy plants like pechay, kangkong and spring onion use up nitrogen fast, so feed them every 1–2 weeks.",
+        "Keep feeding on a schedule for 2–4 weeks. One feeding will not fix it."
+      ]
+    },
+    {
+      "name": "Fungal leaf spot",
+      "symptoms": [
+        "spots",
+        "yellow"
+      ],
+      "factors": {
+        "soil": "soggy"
+      },
+      "tips": [
+        "Remove and throw away affected leaves.",
+        "Water at the soil, not on the leaves.",
+        "Improve air flow around the plant."
+      ]
+    },
+    {
+      "name": "Powdery mildew",
+      "required": "white",
+      "symptoms": [
+        "white"
+      ],
+      "factors": {},
+      "tips": [
+        "Remove badly affected leaves.",
+        "Spray with a mix of 1 tsp baking soda in 1 liter of water.",
+        "Give the plant more space and air."
+      ]
+    },
+    {
+      "name": "Pests (aphids or mealybugs)",
+      "required": "bugs",
+      "symptoms": [
+        "bugs",
+        "curl",
+        "yellow"
+      ],
+      "factors": {},
+      "tips": [
+        "Wipe leaves with soapy water or rubbing alcohol on cotton.",
+        "Isolate the plant from others.",
+        "Check under the leaves every few days."
+      ]
+    },
+    {
+      "name": "Low humidity or fertilizer salts",
+      "symptoms": [
+        "tips",
+        "curl"
+      ],
+      "factors": {},
+      "tips": [
+        "Mist or group plants together to raise humidity.",
+        "Flush the soil with plain water.",
+        "Use filtered or rested water if possible."
+      ]
+    },
+    {
+      "name": "Transplant shock or natural leaf drop",
+      "symptoms": [
+        "drop",
+        "wilt"
+      ],
+      "factors": {
+        "water": "normal",
+        "age": "seedling"
+      },
+      "tips": [
+        "Keep the plant in a stable spot.",
+        "Avoid moving or repotting it again for now.",
+        "Give it 1–2 weeks to adjust."
+      ]
+    },
+    {
+      "name": "Poor drainage or compacted soil",
+      "excludeFor": [
+        "kangkong"
+      ],
+      "symptoms": [
+        "slow",
+        "yellow"
+      ],
+      "factors": {
+        "soil": "soggy"
+      },
+      "tips": [
+        "Mix in perlite or coarse sand for better drainage.",
+        "Use a pot with drainage holes.",
+        "Loosen the top layer of soil gently."
+      ]
+    },
+    {
+      "name": "Blossom end rot",
+      "onlyFor": [
+        "tomato",
+        "chili",
+        "eggplant"
+      ],
+      "required": "fruitspot",
+      "symptoms": [
+        "fruitspot"
+      ],
+      "factors": {
+        "water": "low",
+        "age": "mature"
+      },
+      "tips": [
+        "Water evenly. Don’t let the soil swing between dry and soaked.",
+        "Mulch with rice hay or dry leaves to hold moisture.",
+        "Add crushed eggshell or garden lime for calcium."
+      ]
+    },
+    {
+      "name": "Anthracnose (fruit rot)",
+      "onlyFor": [
+        "chili",
+        "tomato"
+      ],
+      "required": "fruitspot",
+      "symptoms": [
+        "fruitspot",
+        "spots"
+      ],
+      "factors": {
+        "soil": "soggy",
+        "age": "mature"
+      },
+      "tips": [
+        "Pick and throw away infected fruits.",
+        "Water at the base, not over the leaves.",
+        "Rotate crops and use clean seeds next season."
+      ]
+    },
+    {
+      "name": "Leaf curl virus",
+      "onlyFor": [
+        "tomato",
+        "chili"
+      ],
+      "symptoms": [
+        "curl",
+        "slow",
+        "bugs"
+      ],
+      "factors": {},
+      "tips": [
+        "Remove and destroy badly curled plants so it doesn’t spread.",
+        "Control whiteflies and aphids, which carry the virus.",
+        "Start with clean, healthy seedlings next planting."
+      ]
+    },
+    {
+      "name": "Bacterial or fungal wilt (soil-borne)",
+      "onlyFor": [
+        "tomato",
+        "chili",
+        "eggplant"
+      ],
+      "common": [
+        "tomato",
+        "chili",
+        "eggplant"
+      ],
+      "symptoms": [
+        "wilt",
+        "mushy"
+      ],
+      "factors": {
+        "soil": "soggy",
+        "onset": "sudden"
+      },
+      "tips": [
+        "Pull out and discard wilted plants. Don’t compost them.",
+        "Don’t plant tomato, chili, or eggplant in that spot for 2–3 seasons.",
+        "Use raised beds with good drainage and resistant seedlings."
+      ]
+    },
+    {
+      "name": "Leaf-eating caterpillars or beetles",
+      "required": "holes",
+      "symptoms": [
+        "holes"
+      ],
+      "factors": {},
+      "tips": [
+        "Check under leaves in the early morning or evening and hand-pick them.",
+        "Spray a mix of crushed garlic, chili, and soapy water.",
+        "Cover young pechay or kangkong with a fine net."
+      ]
+    },
+    {
+      "name": "Flower drop (heat or stress)",
+      "onlyFor": [
+        "tomato",
+        "chili",
+        "eggplant",
+        "okra",
+        "ampalaya",
+        "sitaw",
+        "squash"
+      ],
+      "required": "flowerdrop",
+      "symptoms": [
+        "flowerdrop"
+      ],
+      "factors": {
+        "age": "mature"
+      },
+      "tips": [
+        "Water steadily, especially in hot weather.",
+        "Avoid too much nitrogen fertilizer, which gives leaves but few fruits.",
+        "Give light shade during extreme heat."
+      ]
+    },
+    {
+      "name": "Dry soil (kangkong needs very wet soil)",
+      "onlyFor": [
+        "kangkong"
+      ],
+      "symptoms": [
+        "wilt",
+        "tips",
+        "curl"
+      ],
+      "factors": {
+        "soil": "dry"
+      },
+      "tips": [
+        "Keep the soil soaked, or grow it in shallow standing water.",
+        "Water twice a day in hot weather.",
+        "Mulch to hold moisture."
+      ]
+    },
+    {
+      "name": "Fruit fly damage",
+      "onlyFor": [
+        "ampalaya",
+        "squash"
+      ],
+      "required": "fruitspot",
+      "symptoms": [
+        "fruitspot"
+      ],
+      "factors": {
+        "age": "mature"
+      },
+      "tips": [
+        "Wrap young fruits in paper or cloth bags.",
+        "Pick and bury infested fruits. Don’t leave them on the ground.",
+        "Set up fruit fly traps near the plants."
+      ]
+    },
+    {
+      "name": "Bean rust",
+      "onlyFor": [
+        "sitaw"
+      ],
+      "symptoms": [
+        "spots"
+      ],
+      "factors": {},
+      "tips": [
+        "Remove badly spotted leaves.",
+        "Avoid watering over the leaves.",
+        "Space plants for good airflow and rotate crops."
+      ]
+    },
+    {
+      "name": "Eggplant fruit and shoot borer",
+      "onlyFor": [
+        "eggplant"
+      ],
+      "symptoms": [
+        "wilt",
+        "holes",
+        "fruitspot"
+      ],
+      "factors": {},
+      "tips": [
+        "Cut and destroy wilted shoots and bored fruits right away.",
+        "Harvest often so fruits don’t stay on the plant.",
+        "Use pheromone traps and clear old plant parts from the area."
+      ]
+    },
+    {
+      "name": "Early blight",
+      "onlyFor": [
+        "tomato",
+        "eggplant"
+      ],
+      "symptoms": [
+        "spots",
+        "yellow"
+      ],
+      "factors": {},
+      "tips": [
+        "Remove spotted lower leaves.",
+        "Mulch so soil doesn’t splash onto the leaves.",
+        "Water at the base and rotate crops each season."
+      ]
+    },
+    {
+      "name": "Phosphorus deficiency",
+      "required": "purple",
+      "symptoms": [
+        "purple",
+        "slow"
+      ],
+      "factors": {
+        "onset": "gradual"
+      },
+      "common": [
+        "tomato",
+        "eggplant"
+      ],
+      "natural": true,
+      "tips": [
+        "Use natural fertilizers such as compost, well-rotted manure or diluted fish amino acid. Save chemical fertilizer as a last resort.",
+        "Mix compost or well-rotted manure into the soil and keep feeding every 1–2 weeks.",
+        "Avoid cold, soggy soil, which makes it harder for roots to take up phosphorus."
+      ]
+    },
+    {
+      "name": "Sudden cold stress",
+      "required": "purple",
+      "symptoms": [
+        "purple"
+      ],
+      "factors": {
+        "onset": "sudden"
+      },
+      "common": [
+        "tomato",
+        "eggplant"
+      ],
+      "tempNote": true,
+      "tips": [
+        "Move the plant to a warmer, more sheltered spot, especially at night.",
+        "Cover young plants on cold nights with cloth or a clear cover.",
+        "Wait for steady warm weather before transplanting or moving plants outdoors."
+      ]
+    },
+    {
+      "name": "Sunscald (moved into strong sun too fast)",
+      "symptoms": [
+        "bleached",
+        "pale"
+      ],
+      "factors": {
+        "sun": "high",
+        "onset": "sudden"
+      },
+      "common": [
+        "eggplant",
+        "okra"
+      ],
+      "tips": [
+        "Move it to bright, indirect light or give shade during the hottest hours.",
+        "Bring it back into full sun slowly over 1–2 weeks so the leaves can adjust.",
+        "Leave the papery patches alone. They won’t recover, but new leaves will grow normally."
+      ]
+    },
+    {
+      "name": "Iron deficiency",
+      "symptoms": [
+        "pale",
+        "bleached"
+      ],
+      "factors": {
+        "onset": "gradual"
+      },
+      "common": [
+        "eggplant",
+        "okra"
+      ],
+      "natural": true,
+      "tips": [
+        "Check that the soil isn’t too alkaline, since iron is hard for roots to absorb then.",
+        "Mix compost or vermicast into the soil. They release iron and other micronutrients slowly.",
+        "Spray diluted fish amino acid on the leaves in the morning, every 1–2 weeks."
+      ]
+    },
+    {
+      "name": "Midday heat wilt",
+      "required": "middaywilt",
+      "symptoms": [
+        "middaywilt",
+        "wilt"
+      ],
+      "factors": {
+        "sun": "high"
+      },
+      "common": [
+        "eggplant",
+        "okra",
+        "ampalaya"
+      ],
+      "tips": [
+        "Check the soil first. If it is still damp, don’t add more water. The plant is just saving moisture in the heat.",
+        "Water deeply in the early morning or evening, not at midday.",
+        "Give light shade with a net or cloth in the hottest hours, and mulch to keep the roots cool."
+      ]
+    },
+    {
+      "name": "Heat stress (above 35°C)",
+      "symptoms": [
+        "wilt",
+        "curl",
+        "tips"
+      ],
+      "factors": {
+        "sun": "high"
+      },
+      "common": [
+        "tomato",
+        "chili",
+        "pechay"
+      ],
+      "tempNote": true,
+      "tips": [
+        "Give shade cloth or partial shade from late morning to mid-afternoon.",
+        "Water early in the morning and again in the evening.",
+        "Mulch the soil to keep the roots cool and hold moisture."
+      ]
+    },
+    {
+      "name": "Stagnant moisture (water not draining)",
+      "sprout": true,
+      "symptoms": [
+        "smell",
+        "slime"
+      ],
+      "factors": {
+        "water": "high",
+        "soil": "soggy"
+      },
+      "tips": [
+        "Throw these sprouts away. Fermenting, slimy sprouts can carry harmful bacteria, so don’t eat them.",
+        "Wash the jar or tray well before starting a new batch.",
+        "Next time, drain completely after every rinse. Tilt the jar upside down at an angle so no water pools."
+      ]
+    },
+    {
+      "name": "Sprouts drying out",
+      "sprout": true,
+      "symptoms": [
+        "dry",
+        "slow"
+      ],
+      "factors": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "tips": [
+        "Rinse 2–3 times a day with clean water, then drain well.",
+        "Keep the sprouts damp but never sitting in water.",
+        "Cover the jar or tray with a cloth to hold in humidity."
+      ]
+    }
+  ],
+  "test_cases": [
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "yellow",
+        "wilt"
+      ],
+      "care": {
+        "water": "high",
+        "soil": "soggy"
+      },
+      "expected": "Overwatering"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "wilt",
+        "tips"
+      ],
+      "care": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "expected": "Underwatering"
+    },
+    {
+      "veg": "chili",
+      "symptoms": [
+        "fruitspot"
+      ],
+      "care": {
+        "water": "low"
+      },
+      "expected": "Blossom end rot"
+    },
+    {
+      "veg": "chili",
+      "symptoms": [
+        "fruitspot",
+        "spots"
+      ],
+      "care": {
+        "soil": "soggy"
+      },
+      "expected": "Anthracnose (fruit rot)"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "curl",
+        "slow",
+        "bugs"
+      ],
+      "expected": "Leaf curl virus"
+    },
+    {
+      "veg": "eggplant",
+      "symptoms": [
+        "wilt",
+        "holes",
+        "fruitspot"
+      ],
+      "expected": "Eggplant fruit and shoot borer"
+    },
+    {
+      "veg": "ampalaya",
+      "symptoms": [
+        "fruitspot"
+      ],
+      "expected": "Fruit fly damage"
+    },
+    {
+      "veg": "squash",
+      "symptoms": [
+        "white"
+      ],
+      "expected": "Powdery mildew"
+    },
+    {
+      "veg": "sitaw",
+      "symptoms": [
+        "spots"
+      ],
+      "expected": "Bean rust"
+    },
+    {
+      "veg": "pechay",
+      "symptoms": [
+        "holes"
+      ],
+      "expected": "Leaf-eating caterpillars or beetles"
+    },
+    {
+      "veg": "okra",
+      "symptoms": [
+        "flowerdrop"
+      ],
+      "expected": "Flower drop (heat or stress)"
+    },
+    {
+      "veg": "kangkong",
+      "symptoms": [
+        "wilt",
+        "tips"
+      ],
+      "care": {
+        "soil": "dry"
+      },
+      "expected": "Dry soil (kangkong needs very wet soil)"
+    },
+    {
+      "veg": "kangkong",
+      "symptoms": [
+        "yellow",
+        "wilt"
+      ],
+      "care": {
+        "water": "high",
+        "soil": "soggy"
+      },
+      "notExpected": "Overwatering"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "spots",
+        "yellow"
+      ],
+      "expected": "Early blight"
+    },
+    {
+      "veg": "chili",
+      "symptoms": [
+        "leggy",
+        "pale",
+        "slow"
+      ],
+      "care": {
+        "sun": "low"
+      },
+      "expected": "Not enough sunlight"
+    },
+    {
+      "veg": "eggplant",
+      "symptoms": [
+        "spots",
+        "curl"
+      ],
+      "care": {
+        "sun": "high"
+      },
+      "expected": "Sunburn (too much sun)"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "white"
+      ],
+      "expected": "Powdery mildew"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "mushy",
+        "wilt"
+      ],
+      "care": {
+        "soil": "soggy"
+      },
+      "expected": "Root rot"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "drop",
+        "wilt"
+      ],
+      "care": {
+        "water": "normal"
+      },
+      "expected": "Transplant shock or natural leaf drop"
+    },
+    {
+      "veg": "squash",
+      "symptoms": [
+        "yellow",
+        "slow",
+        "pale"
+      ],
+      "expected": "Nutrient deficiency"
+    },
+    {
+      "veg": "pechay",
+      "symptoms": [
+        "fruitspot"
+      ]
+    },
+    {
+      "veg": "chili",
+      "symptoms": [
+        "flowerdrop"
+      ],
+      "expected": "Flower drop (heat or stress)"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "tips",
+        "curl"
+      ],
+      "expected": "Low humidity or fertilizer salts"
+    },
+    {
+      "veg": "okra",
+      "symptoms": [
+        "wilt"
+      ],
+      "care": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "expected": "Underwatering"
+    },
+    {
+      "veg": "chili",
+      "symptoms": [
+        "wilt"
+      ],
+      "care": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "expected": "Underwatering"
+    },
+    {
+      "veg": "tomato",
+      "symptoms": [
+        "purple"
+      ],
+      "care": {
+        "onset": "gradual"
+      },
+      "expected": "Phosphorus deficiency"
+    },
+    {
+      "veg": "eggplant",
+      "symptoms": [
+        "purple"
+      ],
+      "care": {
+        "onset": "sudden"
+      },
+      "expected": "Sudden cold stress"
+    },
+    {
+      "veg": "eggplant",
+      "symptoms": [
+        "bleached",
+        "pale"
+      ],
+      "care": {
+        "sun": "high",
+        "onset": "sudden"
+      },
+      "expected": "Sunscald (moved into strong sun too fast)"
+    },
+    {
+      "veg": "okra",
+      "symptoms": [
+        "bleached",
+        "pale"
+      ],
+      "care": {
+        "onset": "gradual"
+      },
+      "expected": "Iron deficiency"
+    },
+    {
+      "veg": "okra",
+      "symptoms": [
+        "middaywilt"
+      ],
+      "care": {
+        "sun": "high"
+      },
+      "expected": "Midday heat wilt"
+    },
+    {
+      "veg": "eggplant",
+      "symptoms": [
+        "wilt",
+        "mushy"
+      ],
+      "care": {
+        "soil": "soggy",
+        "onset": "sudden"
+      },
+      "expected": "Bacterial or fungal wilt (soil-borne)"
+    },
+    {
+      "veg": "pechay",
+      "symptoms": [
+        "wilt",
+        "curl"
+      ],
+      "care": {
+        "sun": "high"
+      },
+      "expected": "Heat stress (above 35°C)"
+    },
+    {
+      "veg": "sibuyas",
+      "symptoms": [
+        "leggy",
+        "pale",
+        "slow"
+      ],
+      "care": {
+        "sun": "low"
+      },
+      "expected": "Not enough sunlight"
+    },
+    {
+      "veg": "malunggay",
+      "symptoms": [
+        "yellow",
+        "slow",
+        "pale"
+      ],
+      "expected": "Nutrient deficiency"
+    },
+    {
+      "veg": "mungbean",
+      "symptoms": [
+        "smell",
+        "slime"
+      ],
+      "care": {
+        "water": "high",
+        "soil": "soggy"
+      },
+      "expected": "Stagnant moisture (water not draining)"
+    },
+    {
+      "veg": "mungbean",
+      "symptoms": [
+        "dry",
+        "slow"
+      ],
+      "care": {
+        "water": "low",
+        "soil": "dry"
+      },
+      "expected": "Sprouts drying out"
+    },
+    {
+      "veg": "mungbean",
+      "symptoms": [
+        "yellow"
+      ]
+    }
+  ]
+}
