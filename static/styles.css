@@ -1167,7 +1167,7 @@ body.auth .card {
     position: relative;
     width: auto;
     height: 210px;
-    background-image: url("auth-bg-m.jpg");
+    background-image: url("auth-bg.jpg");
     background-position: center 78%;
   }
 
