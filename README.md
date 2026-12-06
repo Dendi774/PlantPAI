@@ -37,8 +37,8 @@ Runs all test cases from knowledge_base.json and prints any that fail.
 - Add a test case              -> knowledge_base.json  ("test_cases")
 - Change how scoring works     -> engine.py  (score_rule, is_rule_eligible, diagnose)
 - Change questions / labels    -> static/script.js (SYMPTOMS, CARE_QUESTIONS, ...)
-  Note: In case of adding a new symptom, add it both in knowledge_base.json ("symptoms") and static/script.js (SYMPTOMS).
+  In case of adding a new symptom, add it both in knowledge_base.json ("symptoms") and static/script.js (SYMPTOMS).
 
 ## Browser integration
 
-The browser sends diagnosis inputs to POST /api/diagnose and loads accuracy tests from GET /api/tests. Legacy JavaScript rules and inference functions are commented out; there is no browser-side fallback. Python also supplies urgency, treatment tips and common-plant flags.
+The browser sends diagnosis inputs to POST /api/diagnose and loads accuracy tests from GET /api/tests.
