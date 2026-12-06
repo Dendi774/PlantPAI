@@ -66,7 +66,11 @@
     },
     "sitaw": {
       "name": "String beans",
-      "altName": "Sitaw"
+      "altName": "Sitaw",
+      "type": "Vine",
+      "method": "Edible landscaping or container. with a trellis or support",
+      "temp": "20–35°C",
+      "harvest": "60–70 days from planting"
     },
     "pechay": {
       "name": "Pechay",
@@ -86,7 +90,11 @@
     },
     "squash": {
       "name": "Squash",
-      "altName": "Kalabasa"
+      "altName": "Kalabasa",
+      "type": "Fruiting",
+      "method": "Edible landscaping or container, with a trellis",
+      "temp": "18–30°C",
+      "harvest": "80–90 days from seedling"
     },
     "malunggay": {
       "name": "Moringa",
