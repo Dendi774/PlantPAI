@@ -34,8 +34,8 @@ TEST_CASES = KB["test_cases"]  # example situations with the expected answer
 # SETTINGS (the "tuning knobs" of the engine)
 MIN_MATCH_SCORE = 0.4        # causes scoring below 40% are thrown away
 MAX_RESULTS = 3              # show at most this many possible causes
-MAX_SYMPTOM_POINTS = 2       # matching 2 symptoms already earns the full symptom score
-UNANSWERED_CARE_WEIGHT = 0.5 # a skipped care question counts as half a point possible
+SYMPTOM_WEIGHT = 0.5        # symptoms carry 70% of the score
+CARE_WEIGHT = 0.5           # care answers carry the remaining 30%
 
 
 # SMALL HELPER FUNCTIONS
@@ -80,42 +80,33 @@ def urgency_level(care):
 
 # THE CORE: SCORING ONE RULE
 def score_rule(rule, symptoms, care):
+    """Score one rule using the Weighted Sum Model (WSM).
+
+    Score = symptom weight * symptom match ratio + care weight * care match ratio.
+    Both ratios are between 0 and 1, and the active weights add up to 1.
     """
-    Compare ONE rule against the user's answers and give it a score from 0 to 1.
+    # Keep the actual matches so the website can show why a rule was selected.
+    rule_symptoms = rule["symptoms"]
+    factors = rule["factors"]
+    matched_symptoms = [s for s in rule_symptoms if s in symptoms]
+    matched_care = [k for k, value in factors.items() if care.get(k) == value]
 
-        score = points earned / points possible     (capped at 1)
+    symptom_score = len(matched_symptoms) / len(rule_symptoms) if rule_symptoms else 0.0
 
-    - Symptom points: 1 point for each symptom of the rule that the user picked,
-      up to MAX_SYMPTOM_POINTS. (A rule with a 'required' symptom is worth 1.)
-    - Care points: 1 point for each care answer that matches the rule's conditions.
-      A question the user skipped only counts as half a point possible, so
-      skipping hurts less than answering something that does not fit.
-
-    `symptoms` is a set of symptom keys, e.g. {"yellow", "wilt"}
-    `care` is a dict of answers, e.g. {"water": "high", "soil": "soggy"}
-    """
-    # Which of the rule's symptoms did the user actually pick?
-    matched_symptoms = [s for s in rule["symptoms"] if s in symptoms]
-
-    # Which of the rule's care conditions do the user's answers satisfy?
-    care_keys = list(rule["factors"].keys())
-    matched_care = [k for k in care_keys if care.get(k) == rule["factors"][k]]
-    answered_care = [k for k in care_keys if care.get(k)]
-
-    symptom_points = 1 if rule.get("required") else min(len(rule["symptoms"]), MAX_SYMPTOM_POINTS)
-
-    points_possible = (
-        symptom_points
-        + len(answered_care)
-        + (len(care_keys) - len(answered_care)) * UNANSWERED_CARE_WEIGHT
-    )
-    points_earned = min(len(matched_symptoms), symptom_points) + len(matched_care)
+    if factors:
+        # Skipped questions count as nonmatches, just like incorrect answers.
+        care_score = len(matched_care) / len(factors)
+        score = SYMPTOM_WEIGHT * symptom_score + CARE_WEIGHT * care_score
+    else:
+        # Some problems have no care factors. Give symptoms the full weight
+        # rather than penalizing a rule for questions it does not need.
+        score = symptom_score
 
     return {
         "rule": rule,
         "matchedSymptoms": matched_symptoms,
         "matchedCare": matched_care,
-        "score": min(1, points_earned / points_possible),
+        "score": score,
     }
 
 
