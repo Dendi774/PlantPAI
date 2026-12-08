@@ -1,18 +1,7 @@
 """
 PlantPAL expert system (inference engine).
 
-no web code, no knowledge about plants, this is only the reasoning part of the expert system.
-The plant knowledge lives in knowledge_base.json.
-
-rule-based expert system:
-
-    KNOWLEDGE BASE   (knowledge_base.json)  what experts know, written as rules
-  + FACTS            (user's answers)       what we know about THIS plant
-  + INFERENCE ENGINE (this file)            compares facts to rules, ranks matches
-  = DIAGNOSIS
-
-Run this file directly to check the engine against the test cases:
-
+to run the self-test, execute this file directly:
     python engine.py
 """
 
@@ -34,8 +23,8 @@ TEST_CASES = KB["test_cases"]  # example situations with the expected answer
 # SETTINGS (the "tuning knobs" of the engine)
 MIN_MATCH_SCORE = 0.4        # causes scoring below 40% are thrown away
 MAX_RESULTS = 3              # show at most this many possible causes
-SYMPTOM_WEIGHT = 0.5        # symptoms carry 70% of the score
-CARE_WEIGHT = 0.5           # care answers carry the remaining 30%
+SYMPTOM_WEIGHT = 0.5        # symptoms carry 50% of the score
+CARE_WEIGHT = 0.5           # care answers carry the remaining 50%
 
 
 # SMALL HELPER FUNCTIONS
@@ -80,10 +69,10 @@ def urgency_level(care):
 
 # THE CORE: SCORING ONE RULE
 def score_rule(rule, symptoms, care):
-    """Score one rule using the Weighted Sum Model (WSM).
-
-    Score = symptom weight * symptom match ratio + care weight * care match ratio.
-    Both ratios are between 0 and 1, and the active weights add up to 1.
+    """
+        Weighted Sum Model implementation
+        Score = symptom weight * symptom match ratio + care weight * care match ratio.
+        Both ratios are between 0 and 1, and the active weights add up to 1.
     """
     # Keep the actual matches so the website can show why a rule was selected.
     rule_symptoms = rule["symptoms"]
